@@ -346,6 +346,10 @@ private struct PrintBlockView: View {
                     baseURL: baseURL,
                     loadRemoteImages: false
                 ))
+                // Inline images use a separate provider whose default fetches remotely.
+                .markdownInlineImageProvider(RemoteGatedInlineImageProvider(
+                    loadRemoteImages: false
+                ))
         }
     }
 }
